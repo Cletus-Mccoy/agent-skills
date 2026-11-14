@@ -6,7 +6,13 @@ This repo is the source of truth the LiteLLM gateway imports. A skill committed 
 
 ## Scope
 
-Only **general-purpose** skills live here. Agent-specific skills (about Agent Zero's own operation: `a0-*`, `build-skill`, `scheduled-tasks`, `setup-a0-cli`, `honcho`, `orchestrator`, `linux-desktop`, `commands-create-slash-command`) stay in the Agent Zero repo and are not harvested.
+Only **general-purpose** skills live here — skills that do not depend on Agent Zero's internal tools (`code_execution_tool`, `office_artifact`, `text_editor`, `document_query`, `browser`, `computer_use_remote`, `skills_tool`, etc.). Agent-specific skills (about Agent Zero's own operation or its tools) stay in the Agent Zero repo and are not harvested.
+
+## Current contents
+
+- `ansible-j2-templates` — authoring/verifying Ansible Jinja2 templates (no A0 tool dependency).
+
+The other harvested candidates (browser-*, office-*, host-*, document-query, calc/impress/writer, markdown-documents) were removed: they reference A0's internal tools, so they are A0-only, not general-purpose. The hub needs general-purpose skills authored from scratch or harvested from openclaw/hermes, not A0's tool-bound skills.
 
 ## Layout
 
