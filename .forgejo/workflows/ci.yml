@@ -1,0 +1,29 @@
+name: ci
+
+# Forgejo runs this on the homelab runner. It only validates the skills in this
+# repo: general-purpose scope and SKILL.md frontmatter. The runner reaches the
+# forge through FORGE_URL (set by the runner); it cannot resolve git.kadanskonsult.be.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: python312
+    steps:
+      - name: Checkout
+        run: |
+          set -euo pipefail
+          git clone -q "http://x-access-token:${{ github.token }}@${FORGE_URL#http://}/${{ github.repository }}.git" /work
+          cd /work
+          git fetch -q origin "${{ github.ref }}"
+          git checkout -q FETCH_HEAD
+
+      - name: Validate skills
+        run: |
+          set -euo pipefail
+          python3 -m venv "$HOME/.venv/skills"
+          "$HOME/.venv/skills"/bin/pip install -q pyyaml
+          "$HOME/.venv/skills"/bin/python /work/scripts/validate-skills.py
