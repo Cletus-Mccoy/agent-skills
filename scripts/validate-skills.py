@@ -2,11 +2,16 @@
 """Validate agent-skills: general-purpose scope + SKILL.md frontmatter.
 
 This repo is the source of truth the LiteLLM Skills Gateway imports. The hub must
-hold only *general-purpose* skills. Skills that depend on Agent Zero's internal
-tools (code_execution_tool, office_artifact, text_editor, document_query, browser,
-computer_use_remote, skills_tool, ...) are A0-only and must not be committed here.
-An earlier seed committed 16 skills, 15 of which were A0-bound and had to be
-stripped. This check makes that mistake fail in CI instead of reaching the gateway.
+hold only *general-purpose* skills. Skills that depend on a specific agent
+runtime's internal tools (code_execution_tool, office_artifact, text_editor,
+document_query, computer_use_remote, skills_tool, ...) are agent-bound and must
+not be committed here. An earlier seed committed 16 skills, 15 of which were
+agent-bound and had to be stripped. This check makes that mistake fail in CI
+instead of reaching the gateway.
+
+The rules live in validation-rules.yml at the repo root, not in this script: the
+forbidden-tool list grows as skills are harvested from other agents. Edit the
+config, not the code.
 
 Exit 0 when every skill passes, non-zero otherwise. No third-party deps beyond
 PyYAML, which the runner provides.
@@ -22,33 +27,33 @@ except ImportError:  # pragma: no cover - runner installs pyyaml
     raise SystemExit(2)
 
 ROOT = Path(__file__).resolve().parent.parent
+RULES_FILE = ROOT / "validation-rules.yml"
 
-# Tools that belong to Agent Zero's runtime, not to a general-purpose skill.
-# A skill that names any of these is A0-only and stays out of this repo.
-A0_TOOLS = [
-    "code_execution_tool",
-    "office_artifact",
-    "text_editor",
-    "document_query",
-    "computer_use_remote",
-    "skills_tool",
-    "honcho_memory",
-    "call_subordinate",
-    "notify_user",
-    "a2a_chat",
-    "search_engine",
-    "scheduler",
-]
 
-# Frontmatter keys a skill must declare.
-REQUIRED_KEYS = ("name", "description")
+def load_rules():
+    if not RULES_FILE.is_file():
+        sys.stderr.write(f"missing rules file: {RULES_FILE}\n")
+        raise SystemExit(2)
+    try:
+        raw = yaml.safe_load(RULES_FILE.read_text(encoding="utf-8"))
+    except yaml.YAMLError as exc:
+        sys.stderr.write(f"{RULES_FILE.name} is not valid YAML: {exc}\n")
+        raise SystemExit(2)
+    if not isinstance(raw, dict):
+        sys.stderr.write(f"{RULES_FILE.name} must be a mapping\n")
+        raise SystemExit(2)
+    return {
+        "required_keys": tuple(raw.get("required_keys") or ()),
+        "forbidden_tools": tuple(raw.get("forbidden_tools") or ()),
+        "exclude_dirs": set(raw.get("exclude_dirs") or ()),
+    }
 
 
 def fail(skill, msg):
     return f"{skill}: {msg}"
 
 
-def validate_skill(skill_dir):
+def validate_skill(skill_dir, rules):
     errors = []
     skill_md = skill_dir / "SKILL.md"
     if not skill_md.is_file():
@@ -68,7 +73,7 @@ def validate_skill(skill_dir):
     if not isinstance(meta, dict):
         return [fail(skill_dir.name, "frontmatter must be a mapping")]
 
-    for key in REQUIRED_KEYS:
+    for key in rules["required_keys"]:
         if not meta.get(key):
             errors.append(fail(skill_dir.name, f"frontmatter missing required key '{key}'"))
 
@@ -76,31 +81,31 @@ def validate_skill(skill_dir):
     if name and name != skill_dir.name:
         errors.append(fail(skill_dir.name, f"frontmatter name '{name}' != directory '{skill_dir.name}'"))
 
-    body = text[m.end():]
-    for tool in A0_TOOLS:
+    for tool in rules["forbidden_tools"]:
         if re.search(rf"\b{re.escape(tool)}\b", text):
             errors.append(
-                fail(skill_dir.name, f"references A0-internal tool '{tool}'; not general-purpose")
+                fail(skill_dir.name, f"references agent-internal tool '{tool}'; not general-purpose")
             )
 
     return errors
 
 
-def iter_skill_dirs():
+def iter_skill_dirs(exclude_dirs):
     for child in sorted(ROOT.iterdir()):
-        if child.is_dir() and not child.name.startswith(".") and child.name != "scripts":
+        if child.is_dir() and not child.name.startswith(".") and child.name not in exclude_dirs:
             yield child
 
 
 def main():
-    skill_dirs = list(iter_skill_dirs())
+    rules = load_rules()
+    skill_dirs = list(iter_skill_dirs(rules["exclude_dirs"]))
     if not skill_dirs:
         sys.stderr.write("no skill directories found\n")
         return 1
 
     all_errors = []
     for skill_dir in skill_dirs:
-        errs = validate_skill(skill_dir)
+        errs = validate_skill(skill_dir, rules)
         if errs:
             all_errors.extend(errs)
         else:
