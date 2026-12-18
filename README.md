@@ -21,6 +21,7 @@ These describe third-party tools; see `NOTICE` for upstream licenses:
 - `excalidraw` — hand-drawn Excalidraw JSON diagrams (arch, flow, seq).
 - `huggingface-hub` — HuggingFace hf CLI: search, download and upload models, datasets.
 - `ocr-and-documents` — extract text from PDFs and scans (pymupdf, marker-pdf).
+- `humanizer` — strip AI-isms and add real voice. Derives from Siqi Chen's MIT humanizer skill; see `NOTICE`.
 
 Previously seeded:
 

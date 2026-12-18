@@ -34,6 +34,10 @@ from the Hermes Agent skill set and genericized during harvest: agent-runtime
 specific tool references were removed so the skills are tool-agnostic. The
 upstream skill authorship is Nous Research; the text was rewritten for this repo.
 
+`humanizer` is the exception: it derives from the humanizer skill by **Siqi
+Chen**, MIT, held in `humanizer/LICENSE`. Its body was rewritten here, but the
+upstream copyright notice is retained.
+
 Skills without an `author` key were authored for this repository.
 
 ## Adding a skill that uses a third-party tool
