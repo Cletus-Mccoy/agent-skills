@@ -10,28 +10,21 @@ Only **general-purpose** skills live here — skills that do not depend on any s
 
 ## Current contents
 
-Harvested from Hermes Agent (general-purpose only; Hermes-bound skills excluded):
+Harvested from Hermes Agent (general-purpose only; Hermes-bound skills excluded).
+These describe third-party tools; see `NOTICE` for upstream licenses:
 
 - `arxiv` — search arXiv papers by keyword, author, category, or ID.
 - `codebase-inspection` — inspect codebases with pygount: LOC, languages, ratios.
 - `defuddle` — extract clean Markdown from HTML pages with Defuddle CLI.
 - `docx` — create, read, edit, template, and review Word .docx files.
-- `email-inbox-triage` — triage an inbox: prioritize threads, draft replies safely.
-- `excalidraw` — hand-drawn Excalidraw JSON diagrams (arch, flow, seq).
-- `huggingface-hub` — HuggingFace hf CLI: search/download/upload models, datasets.
-- `humanizer` — humanize text: strip AI-isms and add real voice.
-- `ocr-and-documents` — extract text from PDFs/scans (pymupdf, marker-pdf).
-- `pdf` — PDF files: create, read, merge, fill, OCR, edit text.
-- `powerpoint` — create, read, edit .pptx decks with python-pptx.
-- `systematic-debugging` — 4-phase root cause debugging: understand bugs before fixing.
-- `test-driven-development` — TDD: enforce RED-GREEN-REFACTOR, tests before code.
-- `xlsx` — create, read, edit Excel .xlsx workbooks and CSVs.
-- `youtube-content` — YouTube transcripts to summaries, threads, blogs.
 
 Previously seeded:
 
 - `ansible-j2-templates` — authoring/verifying Ansible Jinja2 templates.
 - `ansible-role-layout`, `docker-compose-service-pattern`, `git-worktree-pr-flow` — authored general-purpose skills.
+
+The harvest is partial: more Hermes skills are still to be ported. Add a skill
+here only once it is committed and passing CI, not in advance.
 
 ## Layout
 

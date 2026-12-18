@@ -46,11 +46,58 @@ def load_rules():
         "required_keys": tuple(raw.get("required_keys") or ()),
         "forbidden_tools": tuple(raw.get("forbidden_tools") or ()),
         "exclude_dirs": set(raw.get("exclude_dirs") or ()),
+        "third_party": raw.get("third_party") or {},
     }
 
 
 def fail(skill, msg):
     return f"{skill}: {msg}"
+
+
+def validate_provenance(skill_dir, meta, text, rules):
+    """A skill may describe a third-party tool, never vendor its code.
+
+    Mentioning a registered tool requires a matching `upstream` frontmatter
+    entry carrying the registry's license, so attribution cannot silently drop.
+    """
+    errors = []
+    upstream = meta.get("upstream") or []
+    if not isinstance(upstream, list):
+        return [fail(skill_dir.name, "frontmatter 'upstream' must be a list")]
+
+    declared = {}
+    for entry in upstream:
+        if not isinstance(entry, dict):
+            errors.append(fail(skill_dir.name, "each 'upstream' entry must be a mapping"))
+            continue
+        tool = str(entry.get("tool") or "").lower()
+        if not tool:
+            errors.append(fail(skill_dir.name, "'upstream' entry is missing 'tool'"))
+            continue
+        if tool not in rules["third_party"]:
+            name = entry.get("tool")
+            errors.append(
+                fail(skill_dir.name, f"declares unknown third-party tool '{name}'")
+            )
+        declared[tool] = entry
+
+    for tool, spec in rules["third_party"].items():
+        if not re.search(rf"\b{re.escape(tool)}\b", text, re.IGNORECASE):
+            continue
+        entry = declared.get(tool)
+        if entry is None:
+            errors.append(
+                fail(skill_dir.name, f"uses third-party tool '{tool}' without an 'upstream' entry")
+            )
+            continue
+        want = str(spec.get("license") or "").lower()
+        got = str(entry.get("license") or "").lower()
+        if want and got != want:
+            errors.append(
+                fail(skill_dir.name, f"'{tool}' license '{got}' != registry '{want}'")
+            )
+
+    return errors
 
 
 def validate_skill(skill_dir, rules):
@@ -86,6 +133,8 @@ def validate_skill(skill_dir, rules):
             errors.append(
                 fail(skill_dir.name, f"references agent-internal tool '{tool}'; not general-purpose")
             )
+
+    errors.extend(validate_provenance(skill_dir, meta, text, rules))
 
     return errors
 

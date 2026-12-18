@@ -22,6 +22,27 @@ forbidden_tools:
   - search_engine
   - scheduler
 
+# Third-party tools and services a skill may describe but must never vendor.
+# A skill whose SKILL.md mentions a marker must declare an `upstream` list in
+# its frontmatter, and the declared license must match the entry here. Extend
+# per tool; the marker is matched case-insensitively.
+third_party:
+  defuddle:
+    license: MIT
+    url: https://github.com/kepano/defuddle
+  pygount:
+    license: BSD-3-Clause
+    url: https://pypi.org/project/pygount/
+  python-docx:
+    license: MIT
+    url: https://pypi.org/project/python-docx/
+  arxiv:
+    license: public API
+    url: https://info.arxiv.org/help/api/
+  semanticscholar:
+    license: public API
+    url: https://api.semanticscholar.org/
+
 # Repo directories that are not skills.
 exclude_dirs:
   - scripts

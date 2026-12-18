@@ -7,6 +7,10 @@ license: MIT
 platforms: [linux, macos, windows]
 category: productivity
 related_skills: [pdf, xlsx, powerpoint]
+upstream:
+  - tool: python-docx
+    license: MIT
+    url: https://pypi.org/project/python-docx/
 ---
 
 # Docx Skill

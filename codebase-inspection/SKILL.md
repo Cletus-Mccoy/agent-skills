@@ -8,6 +8,10 @@ platforms: [linux, macos, windows]
 related_skills: [github]
 prerequisites:
   commands: [pygount]
+upstream:
+  - tool: pygount
+    license: BSD-3-Clause
+    url: https://pypi.org/project/pygount/
 ---
 
 # Codebase Inspection with pygount

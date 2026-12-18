@@ -1,0 +1,33 @@
+# agent-skills — third-party attribution
+
+This repository contains **usage guides only**. No third-party source code is
+vendored here: each skill instructs the reader to install and call the upstream
+tool, and the tool's code is never copied into this repo. Attribution obligations
+that attach to redistributing code therefore do not apply to the skill text.
+
+The tools and services described are listed for provenance. Licenses are the
+upstream projects' own and are unchanged by inclusion here.
+
+| Tool / service | Used by | Upstream license | Upstream |
+|---|---|---|---|
+| Defuddle CLI | `defuddle` | MIT | https://github.com/kepano/defuddle |
+| pygount | `codebase-inspection` | BSD-3-Clause | https://pypi.org/project/pygount/ |
+| python-docx | `docx` | MIT | https://pypi.org/project/python-docx/ |
+| arXiv API | `arxiv` | public API, see terms | https://info.arxiv.org/help/api/ |
+| Semantic Scholar API | `arxiv` | public API, see terms | https://api.semanticscholar.org/ |
+
+## Provenance
+
+Skills marked `author: Hermes Agent` or `author: Nous Research` were harvested
+from the Hermes Agent skill set and genericized during harvest: agent-runtime
+specific tool references were removed so the skills are tool-agnostic. The
+upstream skill authorship is Nous Research; the text was rewritten for this repo.
+
+Skills without an `author` key were authored for this repository.
+
+## Adding a skill that uses a third-party tool
+
+Register the tool in `validation-rules.yml` under `third_party` with its license
+and URL, then declare a matching `upstream` entry in the skill's frontmatter.
+CI fails if a skill mentions a registered tool without declaring it, or if the
+declared license disagrees with the registry.

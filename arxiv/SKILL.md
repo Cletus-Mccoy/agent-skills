@@ -6,6 +6,13 @@ author: Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
 related_skills: [pdf]
+upstream:
+  - tool: arxiv
+    license: public API
+    url: https://info.arxiv.org/help/api/
+  - tool: semanticscholar
+    license: public API
+    url: https://api.semanticscholar.org/
 ---
 
 # arXiv Research
