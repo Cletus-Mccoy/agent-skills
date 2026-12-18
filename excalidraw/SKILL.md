@@ -143,14 +143,8 @@ The shape needs `boundElements` listing the text, and the text needs `containerI
 
 ```json
 {
-  "type": "arrow",
-  "id": "a1",
-  "x": 300,
-  "y": 150,
-  "width": 150,
-  "height": 0,
-  "points": [[0,0],[150,0]],
-  "endArrowhead": "arrow",
+  "type": "arrow", "id": "a1", "x": 300, "y": 150, "width": 150, "height": 0,
+  "points": [[0,0],[150,0]], "endArrowhead": "arrow",
   "startBinding": { "elementId": "r1", "fixedPoint": [1, 0.5] },
   "endBinding": { "elementId": "r2", "fixedPoint": [0, 0.5] }
 }

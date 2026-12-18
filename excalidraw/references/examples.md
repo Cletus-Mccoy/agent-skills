@@ -8,9 +8,7 @@ Complete, copy-pasteable examples. Wrap each in the `.excalidraw` envelope befor
   "version": 2,
   "source": "agent-skills",
   "elements": [ ...elements from examples below... ],
-  "appState": {
-    "viewBackgroundColor": "#ffffff"
-  }
+  "appState": { "viewBackgroundColor": "#ffffff" }
 }
 ```
 

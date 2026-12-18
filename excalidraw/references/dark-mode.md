@@ -4,16 +4,10 @@ To create a dark-themed diagram, use a massive dark background rectangle as the 
 
 ```json
 {
-  "type": "rectangle",
-  "id": "darkbg",
-  "x": -4000,
-  "y": -3000,
-  "width": 10000,
-  "height": 7500,
-  "backgroundColor": "#1e1e2e",
-  "fillStyle": "solid",
-  "strokeColor": "transparent",
-  "strokeWidth": 0
+  "type": "rectangle", "id": "darkbg",
+  "x": -4000, "y": -3000, "width": 10000, "height": 7500,
+  "backgroundColor": "#1e1e2e", "fillStyle": "solid",
+  "strokeColor": "transparent", "strokeWidth": 0
 }
 ```
 
@@ -52,29 +46,17 @@ Use container binding (NOT the `"label"` property, which doesn't work). On dark 
 ```json
 [
   {
-    "type": "rectangle",
-    "id": "r1",
-    "x": 100,
-    "y": 100,
-    "width": 200,
-    "height": 80,
-    "backgroundColor": "#1e3a5f",
-    "fillStyle": "solid",
-    "strokeColor": "#4a9eed",
-    "strokeWidth": 2,
+    "type": "rectangle", "id": "r1",
+    "x": 100, "y": 100, "width": 200, "height": 80,
+    "backgroundColor": "#1e3a5f", "fillStyle": "solid",
+    "strokeColor": "#4a9eed", "strokeWidth": 2,
     "roundness": { "type": 3 },
     "boundElements": [{ "id": "t_r1", "type": "text" }]
   },
   {
-    "type": "text",
-    "id": "t_r1",
-    "x": 105,
-    "y": 120,
-    "width": 190,
-    "height": 25,
-    "text": "Dark Node",
-    "fontSize": 20,
-    "fontFamily": 1,
+    "type": "text", "id": "t_r1",
+    "x": 105, "y": 120, "width": 190, "height": 25,
+    "text": "Dark Node", "fontSize": 20, "fontFamily": 1,
     "strokeColor": "#e5e5e5",
     "textAlign": "center",
     "verticalAlign": "middle",
