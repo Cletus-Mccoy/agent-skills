@@ -12,9 +12,20 @@ upstream projects' own and are unchanged by inclusion here.
 |---|---|---|---|
 | Defuddle CLI | `defuddle` | MIT | https://github.com/kepano/defuddle |
 | pygount | `codebase-inspection` | BSD-3-Clause | https://pypi.org/project/pygount/ |
-| python-docx | `docx` | MIT | https://pypi.org/project/python-docx/ |
+| python-docx | `docx`, `ocr-and-documents` | MIT | https://pypi.org/project/python-docx/ |
 | arXiv API | `arxiv` | public API, see terms | https://info.arxiv.org/help/api/ |
 | Semantic Scholar API | `arxiv` | public API, see terms | https://api.semanticscholar.org/ |
+| PyMuPDF | `ocr-and-documents` | **AGPL-3.0** (or Artifex commercial) | https://pypi.org/project/pymupdf/ |
+| marker-pdf | `ocr-and-documents` | Apache-2.0 | https://pypi.org/project/marker-pdf/ |
+| cryptography | `excalidraw` | Apache-2.0 OR BSD-3-Clause | https://pypi.org/project/cryptography/ |
+| Hugging Face Hub | `huggingface-hub` | Apache-2.0 | https://pypi.org/project/huggingface-hub/ |
+
+Licenses were read from the upstream package registries, not assumed.
+
+**PyMuPDF is copyleft.** Its AGPL-3.0 does not reach this repository, because no
+PyMuPDF source is vendored here — the skill only documents installing and calling
+it. Do not copy PyMuPDF code into a skill; that would put AGPL obligations on
+this repo.
 
 ## Provenance
 

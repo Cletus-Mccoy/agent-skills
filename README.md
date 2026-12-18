@@ -17,6 +17,10 @@ These describe third-party tools; see `NOTICE` for upstream licenses:
 - `codebase-inspection` — inspect codebases with pygount: LOC, languages, ratios.
 - `defuddle` — extract clean Markdown from HTML pages with Defuddle CLI.
 - `docx` — create, read, edit, template, and review Word .docx files.
+- `email-inbox-triage` — triage an inbox: prioritize threads, draft replies safely.
+- `excalidraw` — hand-drawn Excalidraw JSON diagrams (arch, flow, seq).
+- `huggingface-hub` — HuggingFace hf CLI: search, download and upload models, datasets.
+- `ocr-and-documents` — extract text from PDFs and scans (pymupdf, marker-pdf).
 
 Previously seeded:
 

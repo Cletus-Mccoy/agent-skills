@@ -25,7 +25,8 @@ forbidden_tools:
 # Third-party tools and services a skill may describe but must never vendor.
 # A skill whose SKILL.md mentions a marker must declare an `upstream` list in
 # its frontmatter, and the declared license must match the entry here. Extend
-# per tool; the marker is matched case-insensitively.
+# per tool. The marker is matched case-insensitively as a substring; set `marker`
+# when the tool name alone is too generic to search for.
 third_party:
   defuddle:
     license: MIT
@@ -36,9 +37,29 @@ third_party:
   python-docx:
     license: MIT
     url: https://pypi.org/project/python-docx/
+  # AGPL-3.0, dual-licensed with an Artifex commercial license. Copyleft does
+  # not reach this repo because no tool code is vendored, but flag it here so
+  # nobody copies pymupdf source in.
+  pymupdf:
+    license: AGPL-3.0
+    url: https://pypi.org/project/pymupdf/
+  marker-pdf:
+    license: Apache-2.0
+    url: https://pypi.org/project/marker-pdf/
+  # 'cryptography' also names an arXiv subject category, so match the package
+  # form rather than the bare word.
+  cryptography:
+    license: Apache-2.0 OR BSD-3-Clause
+    url: https://pypi.org/project/cryptography/
+    marker: pip install cryptography
+  huggingface-hub:
+    license: Apache-2.0
+    url: https://pypi.org/project/huggingface-hub/
+  # Marker targets the API endpoint, not the word 'arxiv' in a bare URL.
   arxiv:
     license: public API
     url: https://info.arxiv.org/help/api/
+    marker: arxiv.org/api
   semanticscholar:
     license: public API
     url: https://api.semanticscholar.org/

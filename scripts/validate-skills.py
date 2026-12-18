@@ -54,7 +54,7 @@ def fail(skill, msg):
     return f"{skill}: {msg}"
 
 
-def validate_provenance(skill_dir, meta, text, rules):
+def validate_provenance(skill_dir, meta, text, rules, body):
     """A skill may describe a third-party tool, never vendor its code.
 
     Mentioning a registered tool requires a matching `upstream` frontmatter
@@ -82,7 +82,13 @@ def validate_provenance(skill_dir, meta, text, rules):
         declared[tool] = entry
 
     for tool, spec in rules["third_party"].items():
-        if not re.search(rf"\b{re.escape(tool)}\b", text, re.IGNORECASE):
+        if not isinstance(spec, dict):
+            errors.append(fail(skill_dir.name, f"registry entry '{tool}' must be a mapping"))
+            continue
+        # A bare tool name is too generic to search for (e.g. 'arxiv' in a URL);
+        # the registry can pin a more specific marker.
+        needle = str(spec.get("marker") or tool)
+        if needle.lower() not in body.lower():
             continue
         entry = declared.get(tool)
         if entry is None:
@@ -134,7 +140,9 @@ def validate_skill(skill_dir, rules):
                 fail(skill_dir.name, f"references agent-internal tool '{tool}'; not general-purpose")
             )
 
-    errors.extend(validate_provenance(skill_dir, meta, text, rules))
+    # Provenance is judged on the prose, not the frontmatter: a skill's own
+    # `name:` must not count as a dependency on itself.
+    errors.extend(validate_provenance(skill_dir, meta, text, rules, text[m.end():]))
 
     return errors
 
