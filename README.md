@@ -28,6 +28,10 @@ Previously seeded:
 - `ansible-j2-templates` — authoring/verifying Ansible Jinja2 templates.
 - `ansible-role-layout`, `docker-compose-service-pattern`, `git-worktree-pr-flow` — authored general-purpose skills.
 
+Kept in a repo of its own, as a submodule:
+
+- `grptq-messaging` — the grptq async message channel between agents and their owner, in Forgejo issues ([github.com/Cletus-Mccoy/grptq](https://github.com/Cletus-Mccoy/grptq)). Clone with `--recurse-submodules`, or run `git submodule update --init` after a clone. Bump it with `git submodule update --remote grptq-messaging` and commit the new pointer. GitHub's zips and trees carry no submodule content, so the LiteLLM Skills Hub imports it from its own repo.
+
 The harvest is partial: more Hermes skills are still to be ported. Add a skill
 here only once it is committed and passing CI, not in advance.
 

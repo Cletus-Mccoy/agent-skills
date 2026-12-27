@@ -20,6 +20,9 @@ jobs:
           cd /work
           git fetch -q origin "${{ github.ref }}"
           git checkout -q FETCH_HEAD
+          # Skills kept in a repo of their own are submodules (grptq-messaging, card 1711): public GitHub repos, so
+          # validate them too. An uninitialised one fails as "missing SKILL.md".
+          git submodule update -q --init --depth 1
 
       - name: Validate skills
         run: |

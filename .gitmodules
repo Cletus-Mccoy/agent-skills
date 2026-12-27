@@ -1,0 +1,3 @@
+[submodule "grptq-messaging"]
+	path = grptq-messaging
+	url = https://github.com/Cletus-Mccoy/grptq.git
